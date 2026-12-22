@@ -1,0 +1,77 @@
+{
+  "artists": [
+    {
+      "name": "Bad Bunny",
+      "image": "https://yt3.googleusercontent.com/ploU_4iWpDoJlX3FOlwwd_yQcex0I8A0_665lePXAEBbNp1zn5g42eNwg5Q7lvYc2mG2--UNIYcIhww=w256-h256-p-l90-rj"
+    },
+    {
+      "name": "Taylor Swift",
+      "image": "https://yt3.googleusercontent.com/RCpTA6EXJQyjVFDosWOKa2SMmqkua_lA9mHPDWWciLwgqpZLz-k8rXWRF_367trrQ7up9BUwCbk6kRk=w256-h256-p-l90-rj"
+    },
+    {
+      "name": "Shakira",
+      "image": "https://yt3.googleusercontent.com/7NhzXEoaIgr-0tYoab-gNZfF8zA8IbpTPt_buovH2Y78pc1L7IfKTq7tGU6zSk9EBJX0yKq7wp3jts8=w256-h256-p-l90-rj"
+    },
+    {
+      "name": "Karol G",
+      "image": "https://lh3.googleusercontent.com/Yzqsh_83kXz4dl0dvPlHTFeQjAkKbX3u-TV-9I7mo-bWm4sCKiHcCBTis2GculkVVNGG76Wwk3uQePeD=w256-h256-p-l90-rj"
+    },
+    {
+      "name": "Peso Pluma",
+      "image": "https://yt3.googleusercontent.com/d-rWQKHFbROoZbnokNjzMzQieVXaJQuqt00AADzJeMQvBnGIs88UpzcQ3nXR1__AsFwsQLciMNjWHIg=w256-h256-p-l90-rj"
+    },
+    {
+      "name": "The Weeknd",
+      "image": "https://lh3.googleusercontent.com/U-SAmNOu4TynE818gLCfKsuHZ0U5YNEtO9mrjSI9WCCKERs98LzrCal5kajBBTQNwdcisoB2Bn-pHp4=w256-h256-p-l90-rj"
+    },
+    {
+      "name": "Billie Eilish",
+      "image": "https://lh3.googleusercontent.com/tQC4rOL6xz6FhmFr0ggQExxyGbYSOsyveXVSnPBh2WjEyIzQ9pMHablLJ-0GlMBrLBlBrbWQGmzrV6KN=w256-h256-p-l90-rj"
+    },
+    {
+      "name": "Feid",
+      "image": "https://yt3.googleusercontent.com/CJzeR5n7JZJgXHfR3BdlKMMV2_lRq_WRoxBT0dcOZVjx4bDhCvrrmjQiIPSSkSUUhjKNNUWFFm90kdHq=w256-h256-p-l90-rj"
+    },
+    {
+      "name": "Rauw Alejandro",
+      "image": "https://lh3.googleusercontent.com/AJ7F06i9msTr7ouPbAF5lEK1JyBy_MDjAJBR2yaJiVqmFLwWMll9q1KALOQ7B0H6BL9Elt1An6exzA=w256-h256-p-l90-rj"
+    },
+    {
+      "name": "Drake",
+      "image": "https://yt3.googleusercontent.com/MxNjcRJ-uK4Xvx7u90IhEFLQM8x9LIGTA9VCKHq5U4Wn2jOgiWaMtg-qz329SIzqnCyhdCCB3MpdAGs=w256-h256-p-l90-rj"
+    },
+    {
+      "name": "Ariana Grande",
+      "image": "https://yt3.googleusercontent.com/DU6Kpr5TYKcW6QHvMnsJau5_8QSuix8LCLtf5UEaziZZdXw8SxvcxJ9YWmVIQuzhg2R-MVHYgjdGCQ=w256-h256-p-l90-rj"
+    },
+    {
+      "name": "Beyoncé",
+      "image": "https://lh3.googleusercontent.com/GAR8Y4xuTIBIrOr0GPSPdhPc-aRvUCOXwiC0O75cKSP7uRoHFvb20K2ZwpaZwxp2IcSoXGBiAgjit-BC=w256-h256-p-l90-rj"
+    },
+    {
+      "name": "Bruno Mars",
+      "image": "https://lh3.googleusercontent.com/hnefGBrazRhn4Z92bdSZBUENl40ONjRiVDsmZKZh-WZ2iCKE-2c7KKR7SNcZfzLHoRyB3E6as8L87YA=w256-h256-p-l90-rj"
+    },
+    {
+      "name": "Dua Lipa",
+      "image": "https://lh3.googleusercontent.com/aFx8s1fTuelgxONGbezmTG0EKR8r82uB5H-Q6ZJtssyCWLJWF8GfZNr4tHo84sXdFCPBKrA4R6zXOss=w256-h256-p-l90-rj"
+    },
+    {
+      "name": "Rihanna",
+      "image": "https://lh3.googleusercontent.com/tLzIJPsFe-q93Y_erAUU_hDIyXCgCrYJ0C-S4DmMurqfB9LJ_PNFpTPA41k-dVMB6ODgc4-1nF1cOp6c=w256-h256-l90-rj"
+    },
+    {
+      "name": "Ed Sheeran",
+      "image": "https://lh3.googleusercontent.com/jQoBIAS6JjFGpcqQY1M_Mh3AasOvFENCdVRxkgax1a0K6qiq7AgE3MbJ6Jtt-Jndcarvoawmrg66KTny=w256-h256-p-l90-rj"
+    },
+    {
+      "name": "Coldplay",
+      "image": "https://lh3.googleusercontent.com/IOKuXtp8PCQ_Fc-vaRKm3sKIXBxFV51gZheLTH5br-YGnWHFQf_Jywcuk7wbprYRoEbQyS_XZY6-nMJX=w256-h256-p-l90-rj"
+    },
+    {
+      "name": "Lady Gaga",
+      "image": "https://lh3.googleusercontent.com/umSdMueKqbLBTq0jhiEzh1F82_C8hRVzkw2ZsxOqEktWjNXOKSCMPMGiJtu73myxd995RC4BqKL5fAXM=w256-h256-p-l90-rj"
+    }
+  ],
+  "updatedAt": "2026-12-16T06:00:33.426Z"
+}
