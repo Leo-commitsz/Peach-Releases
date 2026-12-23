@@ -4,6 +4,41 @@
   root.classList.add("js");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Backend discovery: the manifest can move API traffic to another port without a new app build. */
+  const backendConfigPromise = fetch("backend.json", { cache: "no-store" })
+    .then((response) => (response.ok ? response.json() : null))
+    .catch(() => null);
+
+  const backendBases = async (preferred) => {
+    const config = await backendConfigPromise;
+    const candidates = [];
+    if (config && typeof config === "object") {
+      if (typeof config.apiBase === "string") candidates.push(config.apiBase);
+      if (Array.isArray(config.apiBases)) candidates.push(...config.apiBases);
+    }
+    if (preferred) candidates.push(preferred);
+    candidates.push("https://api.innertify.cloud:25506", "http://api.innertify.cloud:25506");
+    return [...new Set(candidates
+      .filter((base) => typeof base === "string" && /^https?:\/\//.test(base.trim()))
+      .map((base) => base.trim().replace(/\/+$/, "")))];
+  };
+
+  const loadBackendJson = async (path, preferred) => {
+    for (const base of await backendBases(preferred)) {
+      try {
+        const response = await fetch(`${base}${path}`, {
+          headers: { Accept: "application/json" },
+          cache: "no-store"
+        });
+        if (!response.ok) continue;
+        return await response.json();
+      } catch (error) {
+        // Try the next advertised port.
+      }
+    }
+    throw new Error("backend unavailable");
+  };
+
   /* Staggered section reveals */
   const reveals = Array.from(document.querySelectorAll(".reveal"));
   if (reduced || !("IntersectionObserver" in window)) {
@@ -59,14 +94,16 @@
   const artistMarquee = document.getElementById("artistMarquee");
   if (artistStrip && artistMarquee) {
     const local = ["127.0.0.1", "localhost", "::1"].includes(location.hostname);
-    const apiUrl = window.PEACH_ARTISTS_API
-      || (local ? "http://127.0.0.1:8788/api/artists" : "https://api.innertify.cloud:25571/api/peach/artists");
     const loadArtists = (url) => fetch(url, { headers: { Accept: "application/json" } })
       .then((response) => {
         if (!response.ok) throw new Error(`artist api ${response.status}`);
         return response.json();
       });
-    loadArtists(apiUrl)
+    (window.PEACH_ARTISTS_API
+      ? loadArtists(window.PEACH_ARTISTS_API)
+      : local
+        ? loadArtists("http://127.0.0.1:8788/api/artists")
+        : loadBackendJson("/api/peach/artists"))
       .catch(() => loadArtists("assets/artists.json"))
       .then((data) => {
         const artists = (Array.isArray(data && data.artists) ? data.artists : [])
@@ -136,7 +173,7 @@
   const downloadCount = document.getElementById("downloadCount");
   const downloadCountLabel = document.getElementById("downloadCountLabel");
   const downloadLink = document.getElementById("downloadApk");
-  const downloadApi = ((downloadCounter && downloadCounter.dataset.api) || window.PEACH_API_BASE || "https://api.innertify.cloud:25571").replace(/\/+$/, "");
+  const preferredDownloadApi = ((downloadCounter && downloadCounter.dataset.api) || window.PEACH_API_BASE || "").replace(/\/+$/, "");
   let downloadCountRequest = null;
 
   const renderDownloadCount = (value) => {
@@ -152,14 +189,7 @@
   const loadDownloadCount = () => {
     if (!downloadCounter || !downloadCount || !downloadCountLabel) return Promise.resolve();
     if (downloadCountRequest) return downloadCountRequest;
-    downloadCountRequest = fetch(`${downloadApi}/api/peach/downloads`, {
-      headers: { Accept: "application/json" },
-      cache: "no-store"
-    })
-      .then((response) => {
-        if (!response.ok) throw new Error(`downloads ${response.status}`);
-        return response.json();
-      })
+    downloadCountRequest = loadBackendJson("/api/peach/downloads", preferredDownloadApi)
       .then((data) => {
         if (!data || typeof data.count !== "number" || !Number.isFinite(data.count) || data.count < 0) {
           throw new Error("invalid download count");
@@ -193,14 +223,24 @@
       downloadLink.dataset.preparing = "1";
       downloadLink.setAttribute("aria-busy", "true");
       try {
-        const response = await fetch(`${downloadApi}/api/peach/downloads/token`, {
-          method: "POST",
-          mode: "cors",
-          credentials: "omit",
-          headers: { Accept: "application/json" }
-        });
-        if (!response.ok) throw new Error(`download token ${response.status}`);
-        const payload = await response.json();
+        const bases = await backendBases(preferredDownloadApi);
+        let payload = null;
+        for (const base of bases) {
+          try {
+            const response = await fetch(`${base}/api/peach/downloads/token`, {
+              method: "POST",
+              mode: "cors",
+              credentials: "omit",
+              headers: { Accept: "application/json" }
+            });
+            if (!response.ok) continue;
+            payload = await response.json();
+            break;
+          } catch (error) {
+            // Try the next advertised port.
+          }
+        }
+        if (!payload) throw new Error("missing download token response");
         if (!payload || typeof payload.url !== "string" || !payload.url) throw new Error("missing download url");
         [2500, 6000, 12000, 25000, 45000].forEach((delay) => setTimeout(loadDownloadCount, delay));
         window.location.assign(payload.url);

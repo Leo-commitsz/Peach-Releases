@@ -1,0 +1,9 @@
+{
+  "apiBase": "https://api.innertify.cloud:25506",
+  "apiBases": [
+    "https://api.innertify.cloud:25506",
+    "http://api.innertify.cloud:25506",
+    "http://102.129.137.28:25506"
+  ],
+  "updatedAt": "2026-12-23"
+}

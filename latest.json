@@ -1,11 +1,11 @@
 {
-  "versionCode": 35,
-  "versionName": "1.1.4",
+  "versionCode": 36,
+  "versionName": "1.1.5",
   "file": "Peach.apk",
-  "size": 46691812,
-  "sha256": "79f3a7a6411d2fd0e81fa01ed3a3396e696f4ac218df221e27f3803f0a984ed1",
-  "publishedAt": "2026-12-22",
-  "notes": "Peach 1.1.4\n• Cambios menores y mejoras de estabilidad.",
+  "size": 46695236,
+  "sha256": "50b2e00ffd11e276394ce79814de420bfcbf8389c5a87adf68ffa6f58d27de98",
+  "publishedAt": "2026-12-23",
+  "notes": "Peach 1.1.5\n• Mejor conexión con el servidor y cambios menores de estabilidad.",
   "apkUrl": "https://innertify.cloud/Peach.apk",
   "downloadUrl": "https://innertify.cloud/Peach.apk"
 }
