@@ -215,6 +215,48 @@
     });
   }
 
+  /* Keep the visible version metadata in sync with the published update feed. */
+  const hydrateReleaseMetadata = async () => {
+    try {
+      const response = await fetch("latest.json", { cache: "no-store" });
+      if (!response.ok) return;
+      const data = await response.json();
+      const version = typeof data.versionName === "string" ? data.versionName.trim() : "";
+      if (!version) return;
+      const setText = (id, value) => {
+        const element = document.getElementById(id);
+        if (element && value) element.textContent = value;
+      };
+      const sizeMB = Number(data.size) > 0 ? (Number(data.size) / 1048576).toFixed(1).replace(".", ",") : "";
+      setText("heroReleaseVersion", version);
+      setText("heroVersion", version);
+      setText("releaseTitle", `Peach ${version}`);
+      if (typeof data.publishedAt === "string" && data.publishedAt) {
+        const parsedDate = new Date(`${data.publishedAt}T12:00:00Z`);
+        if (!Number.isNaN(parsedDate.getTime())) {
+          setText("releaseDate", new Intl.DateTimeFormat("es-ES", {
+            day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+          }).format(parsedDate));
+        }
+      }
+      const meta = [
+        data.versionCode ? `versionCode ${data.versionCode}` : "",
+        sizeMB ? `${sizeMB} MB` : "",
+        "APK firmado"
+      ].filter(Boolean).join(" · ");
+      setText("releaseMeta", meta);
+      setText("downloadMeta", `v${version} · Android 12 o superior${sizeMB ? ` · ${sizeMB} MB` : ""} · APK firmado`);
+      const notes = String(data.notes || "").split(/\r?\n/)
+        .map((line) => line.replace(/^[•\-]\s*/, "").trim())
+        .filter(Boolean);
+      const noteBody = notes.find((line) => !/^peach\s+\S+/i.test(line));
+      if (noteBody) setText("releaseNoteBody", noteBody);
+    } catch (error) {
+      // Keep the server-rendered defaults when latest.json is unavailable.
+    }
+  };
+  hydrateReleaseMetadata();
+
   if (downloadLink) {
     downloadLink.addEventListener("click", async (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

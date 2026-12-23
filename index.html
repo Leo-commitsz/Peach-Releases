@@ -15,8 +15,8 @@
   <meta property="og:image" content="https://innertify.cloud/assets/shots/player.jpg">
   <link rel="icon" type="image/png" href="assets/peach-icon.png">
   <link rel="apple-touch-icon" href="assets/peach-icon.png">
-  <link rel="stylesheet" href="styles.css?v=33">
-  <script src="script.js?v=33" defer></script>
+  <link rel="stylesheet" href="styles.css?v=34">
+  <script src="script.js?v=34" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -47,10 +47,10 @@
               Descargar Peach
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="text-link" href="#novedades">Novedades 1.1.4 <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#novedades">Novedades <span id="heroReleaseVersion">1.1.5</span> <span aria-hidden="true">↓</span></a>
           </div>
           <dl class="hero-meta reveal">
-            <div><dt>Versión</dt><dd>1.1.4</dd></div>
+            <div><dt>Versión</dt><dd id="heroVersion">1.1.5</dd></div>
             <div><dt>Android</dt><dd>12 o superior</dd></div>
             <div><dt>Precio</dt><dd>Gratis</dd></div>
           </dl>
@@ -111,14 +111,14 @@
       <div class="wrap release-grid">
         <header class="release-head reveal">
           <p class="eyebrow">Novedades</p>
-          <h2>Peach 1.1.4</h2>
-          <p class="release-date">22 de diciembre de 2026</p>
-          <p class="release-meta">versionCode 35 · 46,7 MB · APK firmado</p>
+          <h2 id="releaseTitle">Peach 1.1.5</h2>
+          <p class="release-date" id="releaseDate">23 de diciembre de 2026</p>
+          <p class="release-meta" id="releaseMeta">versionCode 36 · 46,7 MB · APK firmado</p>
         </header>
         <ol class="release-list">
           <li class="reveal">
             <span class="num">01</span>
-            <div><h3>Cambios menores</h3><p>Ajustes internos de estabilidad y rendimiento.</p></div>
+            <div><h3>Mejor conexión con el servidor</h3><p id="releaseNoteBody">Mejor conexión con el servidor y cambios menores de estabilidad.</p></div>
           </li>
         </ol>
       </div>
@@ -141,11 +141,11 @@
           </a>
         </div>
         <div class="download-footer">
-          <p class="download-counter" id="downloadCounter" data-api="https://api.innertify.cloud:25506" aria-live="polite">
+          <p class="download-counter" id="downloadCounter" aria-live="polite">
             <strong id="downloadCount">27</strong>
             <span id="downloadCountLabel">descargas</span>
           </p>
-          <p class="download-meta">v1.1.4 · Android 12 o superior · 46,7 MB · APK firmado</p>
+          <p class="download-meta" id="downloadMeta">v1.1.5 · Android 12 o superior · 46,7 MB · APK firmado</p>
         </div>
       </div>
     </section>
