@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: http: data:; media-src 'self' http://127.0.0.1:* https: http:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' http://127.0.0.1:* https://lrclib.net;">
+  <title>Peach</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Dynamic Liquid Glass Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div id="ambientArt" class="ambient-art"></div>
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-scrim"></div>
+  </div>
+
+  <!-- Custom Frameless Titlebar (soft peach tint matching reference) -->
+  <header class="titlebar peach-titlebar">
+    <div class="titlebar-left">
+      <button id="btnPeachMenu" class="peach-brand-btn" title="Opciones de Peach">
+        <img src="../assets/logo.png" alt="Peach" class="brand-logo">
+        <span class="brand-name">Peach</span>
+        <svg class="brand-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="titlebar-controls">
+      <button id="btnMinimize" class="win-btn" title="Minimizar" aria-label="Minimizar">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M6 12h12"/></svg>
+      </button>
+      <button id="btnMaximize" class="win-btn" title="Maximizar" aria-label="Maximizar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>
+      </button>
+      <button id="btnClose" class="win-btn win-close" title="Cerrar" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M7 7l10 10M17 7 7 17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Centered Floating Top Navigation Bar (matches reference) -->
+  <div class="top-nav-row">
+    <div class="top-nav-spacer"></div>
+    <nav class="floating-nav glass" aria-label="Navegación principal">
+      <button id="btnToggleSidebar" class="fnav-icon-btn" title="Mostrar biblioteca lateral">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+      </button>
+      <button class="fnav-tab active" data-view="home">Inicio</button>
+      <button class="fnav-tab" data-view="explore">Explorar</button>
+      <button class="fnav-tab" data-view="library">Biblioteca</button>
+      <button id="btnOpenSearch" class="fnav-icon-btn" title="Buscar (Ctrl+K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <div id="inlineSearchWrap" class="inline-search-wrap hidden">
+        <input id="globalSearchInput" type="search" placeholder="Buscar canciones, artistas..." autocomplete="off">
+      </div>
+    </nav>
+    <div class="top-nav-right">
+      <button id="btnTopSettings" class="top-circle-btn glass" data-view="settings" title="Ajustes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.2.6.8 1 1.5 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="app-shell">
+    <!-- Collapsible Liquid Glass Sidebar (toggled by top pill icon) -->
+    <aside id="sidebarDrawer" class="sidebar glass collapsed">
+      <nav class="nav-group">
+        <div class="nav-label">Descubrir</div>
+        <button class="nav-item active" data-view="home">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+          <span>Inicio</span>
+        </button>
+        <button class="nav-item" data-view="explore">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="10 14 14.5 9.5 14 14 10 14" fill="currentColor"/></svg>
+          <span>Explorar</span>
+        </button>
+        <button class="nav-item" data-view="search">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Buscar</span>
+        </button>
+      </nav>
+
+      <nav class="nav-group">
+        <div class="nav-label">Biblioteca</div>
+        <button class="nav-item" data-view="favorites">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.2-8.7C1 8.8 3.2 5 7 5c2.1 0 3.7 1.1 5 2.7C13.3 6.1 14.9 5 17 5c3.8 0 6 3.8 4.2 7.3C19 16.5 12 21 12 21Z"/></svg>
+          <span>Favoritos</span>
+          <span id="favCount" class="nav-count">0</span>
+        </button>
+        <button class="nav-item" data-view="history">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>Recientes</span>
+        </button>
+      </nav>
+
+      <div class="nav-group playlists-group">
+        <div class="nav-label row-between">
+          <span>Playlists</span>
+          <button id="btnNewPlaylist" class="icon-btn-tiny" title="Nueva playlist">+</button>
+        </div>
+        <div id="sidebarPlaylists" class="playlists-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="btnSidebarAuth" class="nav-item auth-nav-btn" title="Cuenta de YouTube Music">
+          <span id="sidebarAuthDot" class="auth-status-dot"></span>
+          <span id="sidebarAuthLabel">Conectar YouTube</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.2.6.8 1 1.5 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span>Ajustes</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Scrollable Main Content -->
+    <main id="mainContent" class="main-content">
+      <div id="viewContainer" class="view-container"></div>
+    </main>
+
+    <!-- Right Queue Drawer -->
+    <aside id="queueDrawer" class="queue-drawer glass hidden">
+      <div class="drawer-header">
+        <h3>Cola de reproducción</h3>
+        <button id="btnCloseQueue" class="icon-btn" title="Cerrar cola">✕</button>
+      </div>
+      <div id="queueNowPlaying" class="queue-now"></div>
+      <div class="drawer-sub">A continuación</div>
+      <div id="queueList" class="queue-list"></div>
+    </aside>
+  </div>
+
+  <!-- Centered Floating Liquid Glass Player Pill (matches reference) -->
+  <footer class="player-bar floating-player-pill glass">
+    <div class="fp-transport">
+      <button id="btnShuffle" class="icon-btn" title="Aleatorio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m16 3 5 5-5 5"/><path d="M4 20 21 3"/><path d="m21 16 0 5-5 0"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+      </button>
+      <button id="btnPrev" class="icon-btn" title="Anterior">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+      </button>
+      <button id="btnPlayPause" class="fp-play-btn" title="Reproducir / Pausar">
+        <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+      </button>
+      <button id="btnNext" class="icon-btn" title="Siguiente">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+      </button>
+      <button id="btnRepeat" class="icon-btn" title="Repetir">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+      </button>
+    </div>
+
+    <div class="fp-track" id="playerTrackClick" title="Abrir reproductor y video">
+      <div class="fp-cover-wrap">
+        <img id="playerCover" src="../assets/logo.png" alt="Portada" class="fp-cover">
+      </div>
+      <div class="fp-meta">
+        <div id="playerTitle" class="fp-title">No se está reproduciendo</div>
+        <div id="playerArtist" class="fp-artist"></div>
+      </div>
+    </div>
+
+    <div class="fp-progress-hidden" aria-hidden="true">
+      <span id="timeCurrent">0:00</span>
+      <input id="seekSlider" type="range" min="0" max="1000" value="0">
+      <span id="timeTotal">0:00</span>
+    </div>
+
+    <div class="fp-actions">
+      <button id="btnLike" class="icon-btn like-btn" title="Favorito" aria-label="Favorito">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-4.5-9.2-8.7C1 8.8 3.2 5 7 5c2.1 0 3.7 1.1 5 2.7C13.3 6.1 14.9 5 17 5c3.8 0 6 3.8 4.2 7.3C19 16.5 12 21 12 21Z"/></svg>
+      </button>
+      <button id="btnLyrics" class="icon-btn" title="Letras sincronizadas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+      </button>
+      <button id="btnQueue" class="icon-btn" title="Cola de reproducción">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      </button>
+      <button id="btnMute" class="icon-btn hidden" title="Silenciar"></button>
+      <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.85" class="hidden">
+      <button id="btnMiniMode" class="icon-btn" title="Mini reproductor flotante">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><rect x="11" y="11" width="7" height="6" rx="1.5" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <button id="btnExpand" class="icon-btn" title="Expandir reproductor">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 3 6 0 0 6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Liquid Glass Now Playing Overlay -->
+  <section id="nowPlayingOverlay" class="np-overlay hidden" aria-hidden="true">
+    <div id="npAmbient" class="np-ambient"></div>
+    <img id="npCanvasBg" class="np-canvas-bg" alt="" aria-hidden="true">
+    <div class="np-scrim"></div>
+    <div class="np-inner">
+      <div class="np-topbar">
+        <button id="btnCloseNP" class="pill-btn glass">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          <span>Cerrar</span>
+        </button>
+        <div class="np-mode-pills glass">
+          <button id="npTabPlayer" class="pill-tab active">Reproductor</button>
+          <button id="npTabLyrics" class="pill-tab">Letras</button>
+          <button id="npToggleVideo" class="pill-tab active" title="Mostrar video original de la música">Video</button>
+        </div>
+        <button id="btnSleepBadge" class="pill-btn glass hidden"></button>
+      </div>
+
+      <div class="np-body">
+        <div class="np-left">
+          <div class="np-cover-card">
+            <img id="npCover" src="../assets/logo.png" alt="Portada">
+          </div>
+          <div class="np-info">
+            <div class="np-info-text">
+              <h2 id="npTitle">Peach</h2>
+              <p id="npArtist">Selecciona una canción</p>
+            </div>
+            <button id="npLike" class="icon-btn like-btn" title="Favorito">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.2-8.7C1 8.8 3.2 5 7 5c2.1 0 3.7 1.1 5 2.7C13.3 6.1 14.9 5 17 5c3.8 0 6 3.8 4.2 7.3C19 16.5 12 21 12 21Z"/></svg>
+            </button>
+          </div>
+          <div class="np-progress">
+            <input id="npSeek" type="range" min="0" max="1000" value="0" class="glass-slider">
+            <div class="np-times">
+              <span id="npTimeCurrent">0:00</span>
+              <span id="npQualityBadge" class="quality-pill">Alta calidad</span>
+              <span id="npTimeTotal" title="Clic para alternar tiempo restante / total" style="cursor:pointer;">0:00</span>
+            </div>
+          </div>
+          <div class="np-controls">
+            <button id="npShuffle" class="icon-btn" title="Aleatorio">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 3 5 5-5 5"/><path d="M4 20 21 3"/><path d="m21 16 0 5-5 0"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+            </button>
+            <button id="npPrev" class="icon-btn lg" title="Anterior">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+            </button>
+            <button id="npPlayPause" class="play-fab lg" title="Reproducir / Pausar">
+              <svg id="npPlayIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+            </button>
+            <button id="npNext" class="icon-btn lg" title="Siguiente">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+            </button>
+            <button id="npRepeat" class="icon-btn" title="Repetir">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="np-right">
+          <div id="lyricsHeader" class="lyrics-header">
+            <img id="lyricsCover" src="../assets/logo.png" alt="">
+            <div class="lyrics-header-meta">
+              <div id="lyricsTitle" class="lyrics-header-title">Peach</div>
+              <div id="lyricsArtist" class="lyrics-header-artist">Selecciona una canción</div>
+            </div>
+          </div>
+          <div id="lyricsContainer" class="lyrics-container">
+            <div class="lyrics-empty">Sin letras disponibles todavía.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Context Menu Popover -->
+  <div id="contextMenu" class="context-menu glass hidden"></div>
+
+  <!-- Simple Toast Notification -->
+  <div id="toast" class="toast glass hidden"></div>
+
+  <!-- Playlist Picker / Create Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div id="modalCard" class="modal-card glass"></div>
+  </div>
+
+  <audio id="audioEl" preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
